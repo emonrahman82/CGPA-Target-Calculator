@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find the GPA you need to reach your target CGPA under the NSU grading policy.">
+<title>NSU CGPA Target Calculator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+  <h1>CGPA Target Calculator</h1>
+  <p>Find the GPA you need to reach your target, based on the <a href="https://www.northsouth.edu/academic/grading-policy.html" target="_blank" rel="noopener">North South University grading policy</a>. This is an unofficial student tool.</p>
+  </div>
+  <button type="button" id="theme">Dark mode</button>
+</header>
+
+<div class="cols">
+  <section class="panel">
+    <h2>Your numbers</h2>
+    <div class="fields">
+      <label for="cur">Current CGPA<input id="cur" type="number" min="0" max="4" step="0.01" value="3.00" inputmode="decimal"></label>
+      <label for="done">Credits counted in it<input id="done" type="number" min="0" step="1" value="60" inputmode="numeric"></label>
+      <label for="target">Target CGPA<input id="target" type="number" min="0" max="4" step="0.01" value="3.30" inputmode="decimal"></label>
+      <label for="rem">New credits left<input id="rem" type="number" min="0" step="1" value="60" inputmode="numeric"></label>
+      <label for="per">Credits per semester<input id="per" type="number" min="1" step="1" value="12" inputmode="numeric"></label>
+    </div>
+    <p class="muted">The starting values are an example. Replace them with yours from your grade report. Include credits of F grades in the counted credits. Leave out I, W and non-degree courses.</p>
+  </section>
+
+  <section class="panel" id="result" aria-live="polite">
+    <h2 id="rtitle">GPA you need</h2>
+    <div class="big" id="need">–</div>
+    <span class="tag" id="tag"></span>
+    <p id="msg"></p>
+    <div>
+      <div class="scale"><div class="fill" id="fill"></div></div>
+      <div class="ticks"><span>0.0</span><span>1.0</span><span>2.0</span><span>3.0</span><span>4.0</span></div>
+    </div>
+    <p class="mix" id="mix"></p>
+    <dl id="stats"></dl>
+  </section>
+</div>
+
+<section class="panel" id="courses">
+  <h2>Course-by-course CGPA</h2>
+  <p class="muted">Enter each course with its credits and grade to get your overall CGPA. The rows below are examples, so replace them with your own. If you retook a course, list it once with the best grade. Choose W / I for courses that do not count.</p>
+  <div id="clist" style="display:grid;gap:12px"></div>
+  <div class="btns"><button type="button" id="cadd">Add a course</button></div>
+  <div class="cres" aria-live="polite">
+    <div class="cbig" id="cgpa">–</div>
+    <dl id="cstats"></dl>
+  </div>
+  <div class="btns"><button type="button" id="cuse">Use as my current CGPA above</button></div>
+  <p class="muted" id="cnote"></p>
+</section>
+
+<section class="panel">
+  <h2>Retake planner</h2>
+  <p class="muted">You may retake a course graded B or lower. Only the best grade counts in your CGPA, so a retake raises it without adding credits. Add retakes here and the result above updates. Do not count these courses again in "New credits left".</p>
+  <div id="retakes" style="display:grid;gap:12px"></div>
+  <div><button type="button" id="add">Add a retake</button></div>
+</section>
+
+<section class="panel">
+  <h2>NSU grade scale</h2>
+  <p class="muted">The highlighted row is the lowest grade that meets your required average. Instructors may set their own cut-off marks.</p>
+  <div class="scroll"><table><thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead><tbody id="scale"></tbody></table></div>
+  <p class="muted">Class equivalence: First Class 3.00 and above, Second Class 2.50–2.99, Third Class 2.00–2.49.</p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
